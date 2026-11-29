@@ -117,7 +117,7 @@ export default function Home() {
     <aside className={`sidebar ${mobileMenu ? "show" : ""}`}>
       <div className="brand"><div className="brand-mark"><BookOpen size={23}/></div><div><b>فوج التميز</b><small>منصة المتابعة التربوية</small></div></div>
       <div className="side-label">القائمة الرئيسية</div>
-      <nav>{nav.map(item=><button key={item.label} onClick={()=>{setMobileMenu(false);if(item.label==="التلاميذ"){window.location.href="/students";}else{setSection(item.label);}}} className={`nav-item ${section===item.label?"selected":""}`}><item.icon size={18}/><span>{item.label}</span>{section===item.label&&<i/>}</button>)}</nav>
+      <nav>{nav.map(item=><button key={item.label} onClick={()=>{setMobileMenu(false);if(item.label==="التلاميذ"){window.location.href="/students";}else if(item.label==="الحضور"){window.location.href="/attendance";}else{setSection(item.label);}}} className={`nav-item ${section===item.label?"selected":""}`}><item.icon size={18}/><span>{item.label}</span>{section===item.label&&<i/>}</button>)}</nav>
       <div className="sidebar-bottom"><div className="admin-avatar">م</div><div className="admin-info"><b>المشرف</b><small>{userEmail}</small></div><button className="icon-button" onClick={signOut} title="تسجيل الخروج"><LogOut size={17}/></button></div>
     </aside>
     <main className="main-area">
