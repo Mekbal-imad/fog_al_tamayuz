@@ -37,6 +37,7 @@ export default function Home() {
   const [attendance, setAttendance] = useState<Attendance[]>([]);
   const [recitations, setRecitations] = useState<Recitation[]>([]);
   const [loading, setLoading] = useState(true);
+  const [authChecked, setAuthChecked] = useState(false);
   const [configured, setConfigured] = useState(false);
   const [userEmail, setUserEmail] = useState("");
   const [email, setEmail] = useState("");
@@ -50,6 +51,7 @@ export default function Home() {
     if (!supabase) { setLoading(false); return; }
     setConfigured(true);
     const { data: auth } = await supabase.auth.getUser();
+    setAuthChecked(true);
     if (!auth.user) { setLoading(false); return; }
     setUserEmail(auth.user.email || "");
     const [s, a, r] = await Promise.all([
@@ -94,6 +96,13 @@ export default function Home() {
       <p className="muted">الواجهة جاهزة. لإكمال الربط، أنشئ مشروع Supabase ثم أضف بيانات الاتصال في ملف <b>.env.local</b>.</p>
       <div className="setup-steps"><span>1</span> أنشئ مشروعًا في Supabase <span>2</span> نفّذ ملف database/schema.sql <span>3</span> انسخ مفاتيح المشروع إلى .env.local</div>
       <a className="primary-link" href="https://supabase.com/dashboard" target="_blank" rel="noreferrer">فتح Supabase <ChevronLeft size={16}/></a>
+    </div></main>;
+  }
+
+  if (!authChecked) {
+    return <main className="login-screen"><div className="login-card">
+      <div className="brand-mark"><BookOpen size={28}/></div>
+      <p className="muted">جارٍ التحقق من الجلسة...</p>
     </div></main>;
   }
 
